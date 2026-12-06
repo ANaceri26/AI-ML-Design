@@ -1,0 +1,8 @@
+Enter a number: 6
+Result: 36.0
+
+Enter a number: 7
+Result: ODD
+
+Enter a number: 2.5
+Result: Enter a whole number

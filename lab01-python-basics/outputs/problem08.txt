@@ -1,0 +1,10 @@
+Enter a password: Ab1
+Invalid password: use at least 8 characters.
+Enter a password: abcdefgh1
+Invalid password: add an uppercase letter.
+Enter a password: ABCDEFGH1
+Invalid password: add a lowercase letter.
+Enter a password: Abcdefgh
+Invalid password: add a digit.
+Enter a password: LabPass1
+Password accepted.

@@ -1,0 +1,8 @@
+Loaded: original_short_melody_3s.wav
+Samples: 48000
+Channels: 1
+Duration: 3.000 s
+Sampling rate: 16000 Hz
+Maximum amplitude (absolute): 0.999969
+Average amplitude (signed): -0.000011
+Mean absolute amplitude: 0.539032

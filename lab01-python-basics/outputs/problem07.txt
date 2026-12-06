@@ -1,0 +1,9 @@
+Enter a score: 49
+Result: F
+Score | Letter grade
+   95 | A
+   82 | B
+   76 | C
+   65 | D
+   50 | E
+  105 | Invalid score

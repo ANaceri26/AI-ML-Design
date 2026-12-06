@@ -1,0 +1,12 @@
+tiger.png shape: (1254, 1254, 3)
+  Resized: (128, 128, 3); grayscale: (128, 128)
+  Gray range: 0 to 251; normalized: 0 to 255
+zebra.png shape: (1254, 1254, 3)
+  Resized: (128, 128, 3); grayscale: (128, 128)
+  Gray range: 0 to 251; normalized: 0 to 255
+elephant.png shape: (1254, 1254, 3)
+  Resized: (128, 128, 3); grayscale: (128, 128)
+  Gray range: 1 to 242; normalized: 0 to 255
+giraffe.png shape: (1254, 1254, 3)
+  Resized: (128, 128, 3); grayscale: (128, 128)
+  Gray range: 11 to 233; normalized: 0 to 255

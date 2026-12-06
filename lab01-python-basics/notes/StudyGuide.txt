@@ -1,0 +1,83 @@
+LAB 01 - QUICK STUDY GUIDE
+
+The lab grades the report/code at 20%, live assessment at 40%, and closed-book
+quiz at 40%. Practise explaining, changing, and running each program.
+
+1. IF, ELIF, ELSE
+   Python checks conditions from top to bottom and runs the first matching branch.
+   Example: -4 is not greater than zero, but it is less than zero.
+   Try: add a separate message for numbers greater than 100.
+
+2. WHILE LOOP
+   total starts at zero. Add the current integer, then increase it by one.
+   The loop stops after reaching y. Without number += 1 it could run forever.
+   int(2.9) is 2; int(-2.9) is -2. It truncates toward zero, not downward.
+   Try: calculate only the sum of even numbers using number % 2 == 0.
+
+3. FOR LOOP AND RANGE
+   range(start, stop, step) excludes stop. y + 1 allows an integer y to be included.
+   range(1, 11, 3) gives 1, 4, 7, 10. range(1, 11, 2) ends at 9.
+   Python range needs integers; a zero step is invalid.
+   Try: count down with range(10, 0, -2), giving 10, 8, 6, 4, 2.
+
+4. FUNCTIONS, RETURN, AND REMAINDERS
+   def defines a reusable function. A parameter is the input name in its definition.
+   return sends a value back to the caller and ends that function call.
+   print displays a value. Printing alone does not return the displayed value.
+   6 % 2 is 0, so 6 is even. 6 ** 2 is 36.
+   Try: return the cube of an even number instead.
+
+5. LISTS AND STRINGS
+   Each fruit is a string. A for loop reads the list one item at a time.
+   extend(["mango", "grape"]) adds two separate items.
+   append(["mango", "grape"]) would add one nested list instead.
+   Try: print only fruits with more than five letters using len(fruit).
+
+6. MULTIPLE FUNCTION INPUTS
+   The area is length * width. The or condition rejects either negative dimension.
+   Zero is allowed by the exact negative-value check used in the lab.
+   Try: reject zero too by changing both < comparisons to <=.
+
+7. GRADES AND BOUNDARIES
+   Check 0 to 100 before assigning a grade. Then work down from the highest cutoff.
+   get_grade returns one grade; the outer for loop applies it to the whole list.
+   Try: test -1, 0, 49, 50, 89, 90, 100, and 101 and predict each answer first.
+
+8. PASSWORD VALIDATION
+   Each flag remembers whether a required type of character has been found.
+   Reset the flags on every attempt so an earlier password cannot affect the next.
+   The for loop examines characters. The while loop repeats whole attempts.
+   break leaves the while loop once the password is valid.
+   Try: change the minimum length from 8 to 10.
+
+9. AUDIO
+   Sampling rate means samples per second. Duration is sample count / sample rate.
+   The file has 48,000 samples at 16,000 Hz, so its duration is 3 seconds.
+   np.max(np.abs(signal)) gives the largest magnitude, including negative samples.
+   A signed mean near zero does not mean silence: positive and negative values cancel.
+   Waveform: amplitude versus time. FFT: frequencies across the whole recording.
+   Spectrogram: frequency versus time, with colour for signal strength.
+   Mel spectrogram: similar, with frequency bands spaced for hearing-related analysis.
+   A 1,024-sample window is 64 ms; a 256-sample step is 16 ms at this sample rate.
+   8,000 Hz is half the sampling rate, the upper frequency shown here.
+   Try: zoom the FFT to 0 to 2,000 Hz using plt.xlim(0, 2000).
+   Try: explain why raising the sampling rate alone does not create new audio detail.
+
+10. IMAGES
+   Shape is (height, width, channels). All originals are (1254, 1254, 3).
+   Grayscale removes the colour-channel dimension: (128, 128).
+   cv2.resize uses (width, height), which is easy to confuse for non-square sizes.
+   OpenCV uses BGR colour order. Matplotlib expects RGB.
+   Normalization stretches the existing brightness range to 0 through 255.
+   For a nonconstant image: new = (old - minimum) * 255 / (maximum - minimum).
+   Gaussian blur averages nearby pixels, giving closer ones greater weight.
+   Median blur replaces a pixel with the median in its neighbourhood.
+   Bilateral filtering uses closeness and brightness similarity to preserve edges.
+   The sharpen kernel boosts the centre and subtracts neighbouring values.
+   Strong sharpening also boosts texture and may clip values to 0 or 255.
+   Try: change the Gaussian kernel from (5, 5) to (9, 9) and compare the blur.
+   Try: rename one image temporarily and explain the resulting load error.
+
+PRACTICE METHOD
+Predict the output, run the code, then explain any difference. Practise without
+looking at this guide before the closed-book quiz.

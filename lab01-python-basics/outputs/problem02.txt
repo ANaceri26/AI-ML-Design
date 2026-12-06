@@ -1,0 +1,18 @@
+Enter x: 1
+Enter y: 5
+Integer limits: 1 5
+Sum: 15
+
+Enter x: 2.9
+Enter y: 5.8
+Integer limits: 2 5
+Sum: 14
+
+Enter x: -2.9
+Enter y: 2.9
+Integer limits: -2 2
+Sum: 0
+
+Enter x: 5
+Enter y: 1
+Invalid range: x must be less than or equal to y.

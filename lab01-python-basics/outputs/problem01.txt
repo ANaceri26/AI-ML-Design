@@ -1,0 +1,8 @@
+Enter a number: 7.5
+Positive
+
+Enter a number: -4
+Negative
+
+Enter a number: 0
+Zero

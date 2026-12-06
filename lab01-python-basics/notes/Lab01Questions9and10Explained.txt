@@ -1,0 +1,478 @@
+LAB 01 - QUESTIONS 9 AND 10 EXPLAINED
+Audio and image processing, step by step
+
+QUESTION 9: AUDIO PROCESSING
+
+An audio file is a long list of numbers describing a changing sound signal.
+Imagine recording the signal's value repeatedly:
+
+    Sample positions: 0,    1,    2,    3, ...
+    Sample values:    0.00, 0.15, 0.28, 0.10, ...
+
+Our file contains 48,000 samples, recorded at 16,000 samples per second.
+
+A. IMPORT THE TOOLS
+
+    import numpy as np
+    import matplotlib.pyplot as plt
+    import soundfile as sf
+    import librosa
+    import librosa.display
+
+What each tool does:
+- NumPy: calculations on the audio numbers.
+- Matplotlib: drawing plots.
+- SoundFile: reading the WAV file.
+- Librosa: audio analysis.
+- Librosa display: drawing audio-specific plots.
+- Path: working with file and folder paths.
+
+"as np" is just a shorter name. Instead of writing numpy.mean(), we write
+np.mean().
+
+B. LOAD THE RECORDING
+
+    audio, sample_rate = sf.read(audio_path, dtype="float64")
+
+This returns two things:
+- audio: the array of sound samples.
+- sample_rate: how many samples represent one second.
+
+float64 means the samples are stored as 64-bit floating-point numbers.
+
+    if audio.size == 0:
+        raise ValueError("The audio file is empty.")
+
+This stops the program if there are no samples.
+
+    if not np.all(np.isfinite(audio)):
+
+This checks that every sample is a valid finite number, not infinity or a
+missing numerical value such as NaN.
+
+C. HANDLE THE NUMBER OF CHANNELS
+
+    channels = 1 if audio.ndim == 1 else audio.shape[1]
+    signal = audio if channels == 1 else audio.mean(axis=1)
+
+- Mono: one channel.
+- Stereo: usually left and right channels.
+
+A mono recording is a one-dimensional array.
+For stereo, the code averages the channels at each sample position to make
+one signal for analysis. Our supplied file is already mono.
+
+D. CALCULATE THE BASIC RESULTS
+
+    sample_count = len(signal)
+    duration = sample_count / sample_rate
+
+For our file:
+
+    48,000 samples / 16,000 samples per second = 3 seconds
+
+    maximum = np.max(np.abs(signal))
+
+Two steps:
+1. abs changes negative values to positive magnitudes.
+2. max finds the largest magnitude.
+
+Example:
+
+    Signal:             [-0.9, 0.2, 0.7]
+    Absolute values:    [ 0.9, 0.2, 0.7]
+    Maximum magnitude:   0.9
+
+    average = np.mean(signal)
+    mean_absolute = np.mean(np.abs(signal))
+
+These answer different questions:
+- Signed mean: average including positive and negative signs.
+- Mean absolute amplitude: average magnitude after removing signs.
+
+For [-1, 1]:
+
+    Signed mean = 0
+    Mean absolute amplitude = 1
+
+A mean near zero does not mean silence. Positive and negative samples can
+cancel.
+
+Our results were:
+
+    Duration:                   3.000 s
+    Sampling rate:              16000 Hz
+    Maximum absolute amplitude: 0.999969
+    Signed average:             -0.000011
+    Mean absolute amplitude:    0.539032
+
+E. WAVEFORM: HOW DOES THE SIGNAL CHANGE OVER TIME?
+
+    time = np.arange(sample_count) / sample_rate
+
+np.arange(sample_count) creates sample positions:
+
+    0, 1, 2, 3, ...
+
+Dividing by 16000 converts them into seconds:
+
+    0, 0.0000625, 0.000125, ...
+
+    plt.plot(time, signal)
+
+Plots:
+- Horizontal axis: time.
+- Vertical axis: sample amplitude.
+
+Our waveform shows five sections, with amplitude dropping between sections.
+
+F. FFT: WHICH FREQUENCIES ARE PRESENT?
+
+The waveform shows samples over time. The FFT reorganizes that information
+into frequency components.
+
+A useful analogy:
+The waveform shows the mixed sound; the FFT helps identify the frequencies
+making up that mixture.
+
+    frequencies = np.fft.rfftfreq(sample_count, d=1 / sample_rate)
+    spectrum = np.abs(np.fft.rfft(signal)) / sample_count
+
+- rfft() calculates the frequency components of a real-valued signal.
+- abs() gives their magnitudes.
+- Dividing by the sample count scales the result.
+- rfftfreq() supplies the corresponding frequency-axis values.
+
+The following lines in the program double most positive-frequency
+amplitudes because we are displaying only one side of the spectrum. The
+zero-frequency component and, when present, the Nyquist component are
+handled separately.
+
+At a 16,000 Hz sample rate, the graph extends to 8,000 Hz, half the sample
+rate.
+
+Main limitation: this FFT combines the entire recording. It shows which
+frequencies occurred, but not when they occurred.
+
+G. SPECTROGRAM: WHICH FREQUENCIES OCCUR AT EACH TIME?
+
+A spectrogram analyzes many short, overlapping pieces of audio.
+
+    n_fft = 1024
+    hop = 256
+
+- Analyze 1,024 samples at a time.
+- Move forward 256 samples for the next analysis.
+
+At our sampling rate, that means:
+- Window length: 64 milliseconds.
+- Step between windows: 16 milliseconds.
+
+    stft = librosa.stft(signal, n_fft=n_fft, hop_length=hop)
+
+This performs the repeated short-window frequency analysis.
+
+    power_db = librosa.power_to_db(np.abs(stft) ** 2, ref=np.max)
+
+- Magnitude squared gives power-related values.
+- The conversion to decibels makes weaker and stronger components easier
+  to display together.
+- ref=np.max makes the strongest value the reference: 0 dB.
+
+Read the figure as:
+- Left to right: time.
+- Bottom to top: frequency.
+- Brighter colour: stronger content.
+
+Our bright bands change around 0.6, 1.2, 1.8, and 2.4 seconds.
+
+H. MEL SPECTROGRAM
+
+    mel_power = librosa.feature.melspectrogram(
+        y=signal,
+        sr=sample_rate,
+        n_fft=n_fft,
+        hop_length=hop,
+        n_mels=64,
+        fmax=sample_rate / 2
+    )
+
+This groups frequency information into 64 bands using a hearing-related
+frequency scale.
+
+The basic idea is:
+Give lower frequencies more detailed spacing and compress the
+higher-frequency range.
+
+It still shows time, frequency, and strength, but with a different frequency
+organization.
+
+THE REPEATED PLOTTING COMMANDS
+
+    plt.figure(...)
+    plt.xlabel(...)
+    plt.ylabel(...)
+    plt.title(...)
+    plt.tight_layout()
+    plt.savefig(...)
+    plt.show()
+
+These create the figure, label it, adjust spacing, save it, and display it.
+
+dpi=200 controls saved image resolution. It does not change the audio
+analysis.
+
+
+QUESTION 10: IMAGE PROCESSING
+
+An image is a grid of numbers. Each grid location is a pixel.
+
+A colour pixel has three channel values. A grayscale pixel has one
+brightness value.
+
+For an 8-bit grayscale image:
+
+    0 = black
+    255 = white
+    Values in between = shades of gray
+
+A. CREATE THE FOLDER
+
+    base_dir = "Dailyobjects/Iamaphotographer"
+    os.makedirs(base_dir, exist_ok=True)
+
+Creates the required folder structure.
+
+exist_ok=True means it is fine if the folder already exists.
+
+This command creates folders; it does not create the animal images. The
+supplied images are already placed there in the package.
+
+B. LIST THE FILES AND PROCESS THEM ONE AT A TIME
+
+    filenames = ["tiger.png", "zebra.png", "elephant.png", "giraffe.png"]
+
+    for filename in filenames:
+
+The same processing steps run four times, once for each animal.
+
+    image_path = os.path.join(base_dir, filename)
+    img = cv2.imread(image_path)
+
+join() builds the file path.
+imread() reads the image into an array.
+
+    if img is None:
+        print("Error: could not load", filename)
+        raise FileNotFoundError(image_path)
+
+If loading fails, OpenCV returns None. We print an error and stop before
+trying to process a nonexistent image.
+
+C. UNDERSTAND THE SHAPE
+
+    print(filename, "shape:", img.shape)
+
+Our originals have:
+
+    (1254, 1254, 3)
+
+That means:
+- First 1254: height in pixels.
+- Second 1254: width in pixels.
+- 3: three colour channels.
+
+OpenCV uses BGR order: blue, green, red.
+
+D. RESIZE
+
+    resized = cv2.resize(img, (128, 128))
+
+Creates a smaller image with 128 pixels across and 128 pixels down.
+
+Why do this?
+- Every image gets the same dimensions.
+- Processing becomes faster.
+- There are fewer values to store and analyze.
+
+The tradeoff is loss of fine detail.
+
+Watch the order: resize() takes (width, height), while .shape reports
+(height, width, channels).
+
+E. CONVERT TO GRAYSCALE
+
+    gray = cv2.cvtColor(resized, cv2.COLOR_BGR2GRAY)
+
+Combines the three colour channels into one brightness channel using a
+weighted conversion.
+
+The shape changes:
+
+    Colour:     (128, 128, 3)
+    Grayscale:  (128, 128)
+
+The animal remains visible, but colour information is removed.
+
+F. NORMALIZE BRIGHTNESS
+
+    normalized = cv2.normalize(gray, None, 0, 255, cv2.NORM_MINMAX)
+
+This stretches the image's brightness range:
+- Its darkest value becomes 0.
+- Its brightest value becomes 255.
+- Values between them are spread proportionally.
+
+For the giraffe:
+
+    Before: 11 through 233
+    After:   0 through 255
+
+This can improve contrast.
+
+It does not resize the image, add detail, or necessarily remove noise.
+
+The None lets OpenCV create the output array.
+
+G. GAUSSIAN BLUR
+
+    gaussian = cv2.GaussianBlur(gray, (5, 5), 0)
+
+Each output pixel is calculated from nearby pixels in a 5 x 5 neighbourhood.
+
+Closer pixels receive more weight than farther ones.
+Think of gently blending neighbouring brightness values.
+
+Result:
+- Smoother appearance.
+- Less fine texture.
+- Softer edges.
+
+The final 0 lets OpenCV determine the Gaussian spread from the kernel size.
+
+H. MEDIAN BLUR
+
+    median = cv2.medianBlur(gray, 5)
+
+Examines a 5 x 5 neighbourhood and chooses its middle value after sorting,
+rather than averaging.
+
+Small example:
+
+    Values: 10, 11, 12, 13, 250
+    Median: 12
+
+The unusually bright 250 does not pull the median upward as much as it
+would affect an average.
+
+Median filtering is useful for isolated bright or dark specks, though it
+also removes small real details.
+
+I. BILATERAL FILTER
+
+    bilateral = cv2.bilateralFilter(gray, 9, 25, 25)
+
+This smoothing method considers:
+1. How close another pixel is.
+2. How similar its brightness is.
+
+Imagine neighbouring black and white stripes. A regular blur mixes their
+values and softens the boundary. A bilateral filter mixes very different
+brightness values less strongly.
+
+The parameters specify:
+- 9: neighbourhood diameter.
+- First 25: how much brightness differences matter.
+- Second 25: how much spatial distance matters.
+
+In our results, it preserved animal edges and stripes better than the other
+smoothing filters.
+
+J. SHARPENING
+
+    kernel = np.array([
+        [-1, -1, -1],
+        [-1,  9, -1],
+        [-1, -1, -1]
+    ])
+
+The kernel is a small calculation pattern moved across the image.
+
+Here, the calculation is approximately:
+
+    New pixel = 9 x centre pixel - sum of its eight neighbours
+
+In a completely flat region where all nine pixels equal 100:
+
+    9 x 100 - 8 x 100 = 100
+
+The region stays unchanged.
+
+Near a boundary, the centre differs from its neighbours. The calculation
+exaggerates that difference, making the boundary stand out.
+
+    sharpened = cv2.filter2D(gray, -1, kernel)
+
+Applies that calculation throughout the image.
+
+The -1 means keep the input image's output depth. Here, values remain
+8-bit, so results outside 0-255 are clipped.
+
+That is why our sharpened images look harsh: this strong kernel boosts
+grass and fur texture as well as useful object boundaries.
+
+K. DISPLAY THE PROCESSING STAGES
+
+    cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+This corrects the colour order for Matplotlib.
+
+OpenCV loads BGR; Matplotlib expects RGB. Without conversion, colours such
+as red and blue would be swapped.
+
+    plt.subplot(1, 4, column + 1)
+
+Creates a layout with:
+- 1 row.
+- 4 columns.
+- The selected panel position.
+
+The panels show original, resized, grayscale, and normalized images.
+
+    plt.imshow(..., cmap="gray", vmin=0, vmax=255)
+
+For grayscale images, this uses the same brightness display scale for all
+panels. That matters because automatic scaling could hide the effect of
+normalization.
+
+L. BUILD THE 4 X 4 FILTER GRID
+
+    for row in range(4):
+        for column in range(4):
+
+These nested loops select every combination:
+- Row = animal.
+- Column = filter.
+
+    filtered_images[row][column]
+
+For example:
+
+    filtered_images[1][2]
+
+Selects the zebra with bilateral filtering, because Python indexing starts
+at zero.
+
+    plt.subplot(4, 4, row * 4 + column + 1)
+
+Converts the row and column into a panel number:
+
+    row 0, column 0 -> panel 1
+    row 0, column 3 -> panel 4
+    row 1, column 0 -> panel 5
+    row 3, column 3 -> panel 16
+
+For the GA's filter comparison:
+Gaussian gave the strongest overall soft blur in our figures; bilateral
+preserved edges best among the smoothing filters; sharpening emphasized
+boundaries most, but also exaggerated texture.

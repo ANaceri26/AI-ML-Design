@@ -1,0 +1,11 @@
+Enter length: 5
+Enter width: 3
+Result: 15.0
+
+Enter length: -5
+Enter width: 3
+Result: Only positive values allowed
+
+Enter length: 0
+Enter width: 3
+Result: 0.0
