@@ -1,0 +1,20 @@
+# Python leftovers
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Voice recordings and the class dataset stay on your computer (privacy)
+lab05_data/
+_class_data_flat/
+_class_data_flat.zip
+*.m4a
+inputs/sentences/*.wav
+inputs/words/*.wav
+evidence/
+
+# Files the labs create when you run them
+class_features.npz
+class_model.joblib
+Generated_forms/
+Finished_PDFs/
