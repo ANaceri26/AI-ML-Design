@@ -1,0 +1,32 @@
+**Say this to the GA:**
+
+“My board measures sound strength every 20 milliseconds. If the sound goes above 0.07 while the detector is ready, it adds one to the clap count. Then it waits until both the minimum gap and quiet conditions are met before accepting another clap.”
+
+**What each thing means:**
+
+- **Count:** how many claps the board has accepted.
+- **RMS:** a number representing sound strength. Bigger means stronger sound.
+- **Trigger — 0.07:** sound must go above this to count.
+- **Release — 0.02:** sound must fall below this to be considered quiet.
+- **Gap — 120 ms:** the minimum waiting time after an accepted clap.
+- **Quiet — 40 ms:** sound must stay below 0.02 for this long before the detector can become ready again.
+
+**Three likely questions:**
+
+1. **Why doesn’t one clap count repeatedly?**  
+   “After counting, the detector locks until the gap has passed AND the sound has stayed quiet long enough.”
+
+2. **What if distant claps are missed?**  
+   “I can lower the trigger, but that also makes background noise more likely to count.”
+
+3. **What if you increase the gap?**  
+   “It can help reject echoes, but fast claps may be missed because the detector is still waiting.”
+
+**If asked why you raised the trigger from 0.05 to 0.07:**  
+“A higher trigger requires a stronger sound. It can reduce unwanted counts, but it may miss weaker or distant claps.” Describe whether your actual tests showed that.
+
+**If asked about Python/reset:**  
+“The board counts. Python receives the total through COM9 and displays it. Reset sends an R to the board to clear the count.”
+
+**If asked to change a setting:**  
+Predict the effect → change it near the top of the sketch → upload → retest → restore your original setting.
