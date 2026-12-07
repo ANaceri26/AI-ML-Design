@@ -1,0 +1,71 @@
+B1
+Training images: (60000, 28, 28)
+Training labels: (60000,)
+Data type: uint8
+Minimum pixel value: 0
+Maximum pixel value: 255
+Label of the first image: 5
+
+B2
+Array shape: (10, 28, 28)
+Selected indices for digits 0 to 9: [1, 3, 5, 7, 2, 0, 13, 15, 17, 4]
+
+B3
+Original range: 0 255
+Normalized range: 0.0 1.0
+
+B4
+Original shape: (28, 28)
+Flattened shape: (784,)
+Reconstructed shape: (28, 28)
+Pixel range: 0 255
+Values preserved: True
+
+B5
+Original shape: (28, 28)
+Flattened shape: (784,)
+Reconstructed shape: (28, 28)
+Pixel range: 0.0 1.0
+Values preserved: True
+
+B7
+Digit 0 filter ranges:
+  Identity: 0.000000 to 1.000000
+  Blur: 0.000000 to 0.978649
+  Vertical edges: -3.984314 to 3.976471
+  Horizontal edges: -3.952941 to 3.960784
+  Laplacian: -1.752941 to 1.733333
+Digit 9 filter ranges:
+  Identity: 0.000000 to 1.000000
+  Blur: 0.000000 to 0.946841
+  Vertical edges: -3.976471 to 3.960784
+  Horizontal edges: -3.956863 to 3.960784
+  Laplacian: -2.286275 to 2.545098
+Digit 5 filter ranges:
+  Identity: 0.000000 to 1.000000
+  Blur: 0.000000 to 0.971242
+  Vertical edges: -3.717647 to 3.917647
+  Horizontal edges: -3.968627 to 3.968627
+  Laplacian: -2.058824 to 1.768627
+
+B8
+Stacked shape: (28, 28, 5)
+
+B9
+Stacked shape: (28, 28, 5)
+Flattened shape: (3920,)
+Number of values: 3920
+
+B10
+Digit 0: (28, 28, 5) -> (3920,)
+Digit 1: (28, 28, 5) -> (3920,)
+Digit 2: (28, 28, 5) -> (3920,)
+Digit 3: (28, 28, 5) -> (3920,)
+Digit 4: (28, 28, 5) -> (3920,)
+Digit 5: (28, 28, 5) -> (3920,)
+Digit 6: (28, 28, 5) -> (3920,)
+Digit 7: (28, 28, 5) -> (3920,)
+Digit 8: (28, 28, 5) -> (3920,)
+Digit 9: (28, 28, 5) -> (3920,)
+
+All reconstruction and feature-size checks passed.

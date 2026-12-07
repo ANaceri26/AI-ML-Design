@@ -1,0 +1,10 @@
+Official Keras MNIST archive
+https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz
+SHA-256: 731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1
+
+The image results were run against this archive using the --data option.
+The TensorFlow loader itself was not run in the preparation environment.
+The default script uses tensorflow.keras.datasets.mnist.load_data().
+Dataset documentation: https://www.tensorflow.org/api_docs/python/tf/keras/datasets/mnist/load_data
+Copyright: Yann LeCun and Corinna Cortes. CC BY-SA 3.0.
+https://creativecommons.org/licenses/by-sa/3.0/

@@ -1,0 +1,96 @@
+{
+  "sentence_recordings": {
+    "quiet_near": {
+      "file": "inputs/sentences/quiet_near.wav",
+      "distance_cm": null
+    },
+    "quiet_far": {
+      "file": "inputs/sentences/quiet_far.wav",
+      "distance_cm": null
+    },
+    "background_music": {
+      "file": "inputs/sentences/background_music.wav",
+      "distance_cm": null
+    }
+  },
+  "word_files": {
+    "I": "inputs/words/01_i.wav",
+    "design": "inputs/words/02_design.wav",
+    "smart": "inputs/words/03_smart.wav",
+    "circuits": "inputs/words/04_circuits.wav",
+    "build": "inputs/words/05_build.wav",
+    "useful": "inputs/words/06_useful.wav",
+    "systems": "inputs/words/07_systems.wav",
+    "test": "inputs/words/08_test.wav",
+    "bold": "inputs/words/09_bold.wav",
+    "ideas": "inputs/words/10_ideas.wav",
+    "and": "inputs/words/11_and.wav",
+    "make": "inputs/words/12_make.wav",
+    "cool": "inputs/words/13_cool.wav",
+    "things": "inputs/words/14_things.wav",
+    "work": "inputs/words/15_work.wav"
+  },
+  "trim_limits": {
+    "I": null,
+    "design": null,
+    "smart": null,
+    "circuits": null,
+    "build": null,
+    "useful": null,
+    "systems": null,
+    "test": null,
+    "bold": null,
+    "ideas": null,
+    "and": null,
+    "make": null,
+    "cool": null,
+    "things": null,
+    "work": null
+  },
+  "phrase_gaps": {
+    "full_sentence": [
+      0.08,
+      0.08,
+      0.08,
+      0.25,
+      0.08,
+      0.08,
+      0.25,
+      0.08,
+      0.08,
+      0.25,
+      0.08,
+      0.08,
+      0.08,
+      0.08
+    ],
+    "i_build_smart_systems": [
+      0.08,
+      0.08,
+      0.08
+    ],
+    "i_test_useful_circuits": [
+      0.08,
+      0.08,
+      0.08
+    ],
+    "i_make_cool_things": [
+      0.08,
+      0.08,
+      0.08
+    ],
+    "smart_systems_work": [
+      0.08,
+      0.08
+    ],
+    "bold_ideas_work": [
+      0.08,
+      0.08
+    ],
+    "i_design_useful_things": [
+      0.08,
+      0.08,
+      0.08
+    ]
+  }
+}
