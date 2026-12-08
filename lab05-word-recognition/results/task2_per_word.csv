@@ -1,0 +1,5 @@
+Word,Precision,Recall,F1,Support
+Hello,1.0,1.0,1.0,5
+Windsor,1.0,0.6,0.75,5
+Canada,0.7142857142857143,1.0,0.8333333333333334,5
+Zebra,1.0,1.0,1.0,5

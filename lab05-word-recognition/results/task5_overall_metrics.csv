@@ -1,0 +1,2 @@
+N,Accuracy,Macro precision,Macro recall,Macro F1,Kappa,Worst-word recall
+60,0.7,0.7672619047619047,0.7,0.699603789836348,0.6,0.4666666666666667

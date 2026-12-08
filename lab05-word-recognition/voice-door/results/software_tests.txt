@@ -1,0 +1,19 @@
+test_bad_audio (test_door.Tests) ... ok
+test_class_mapping (test_door.Tests) ... ok
+test_disconnected (test_door.Tests) ... ok
+test_extra (test_door.Tests) ... ok
+test_log_and_denominators (test_door.Tests) ... ok
+test_missing (test_door.Tests) ... ok
+test_muted (test_door.Tests) ... ok
+test_password (test_door.Tests) ... ok
+test_reverse (test_door.Tests) ... ok
+test_room_noise (test_door.Tests) ... ok
+test_segmentation (test_door.Tests) ... ok
+test_substitution (test_door.Tests) ... ok
+test_threshold (test_door.Tests) ... ok
+test_threshold_boundary (test_door.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.204s
+
+OK

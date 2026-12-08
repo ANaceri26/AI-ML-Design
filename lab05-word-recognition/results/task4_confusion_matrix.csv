@@ -1,0 +1,5 @@
+True / Predicted,Hello,Windsor,Canada,Zebra
+Hello,13,2,0,0
+Windsor,7,1,2,5
+Canada,2,3,10,0
+Zebra,5,5,0,5

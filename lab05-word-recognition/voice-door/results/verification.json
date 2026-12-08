@@ -1,0 +1,20 @@
+{
+  "original_lab05_source_unchanged": true,
+  "unit_tests_passed": 14,
+  "notebook_executed_cells": 8,
+  "recordings": 1320,
+  "task4_correct": 29,
+  "task4_total": 60,
+  "gui_integration": {
+    "accepted_stored_phrase": true,
+    "listen_disabled_during_playback": true,
+    "returned_shut": true,
+    "error_clears_stale_result": true,
+    "not_live_trials": true,
+    "window_geometry": "1210x660+10+10",
+    "listen_bottom": 631,
+    "root_bottom": 701
+  },
+  "physical_microphone_mute_test": "Team must perform live",
+  "live_GA_trials": "Not performed; no assessed results prefilled"
+}

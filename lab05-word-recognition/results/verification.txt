@@ -1,0 +1,10 @@
+Task 2: confusion matrix, all metrics and probability sums verified.
+Task 4: confusion matrix, all metrics and probability sums verified.
+Task 5: confusion matrix, all metrics and probability sums verified.
+Three root CSVs match analysis outputs.
+All 1320 records have finite 26-feature vectors.
+Initial train/test waveforms are distinct for all speakers.
+Notebook validates and all 7 code cells executed without errors.
+Nine PDF pages generated and rendered for visual review.
+Three class-data ZIPs contain 400 WAVs each, train100 only.
+Desktop GUI screenshot captured; physical speaker playback remains local.

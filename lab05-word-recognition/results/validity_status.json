@@ -1,0 +1,8 @@
+{
+  "complete_file_counts": true,
+  "train_test_leakage": false,
+  "train100_test_leakage": true,
+  "duplicate_audio_rows": 486,
+  "human_listening_review": "Not supplied; waveform analysis is not a listening review.",
+  "session_separation": "One-hour recording separation cannot be established from archive metadata."
+}

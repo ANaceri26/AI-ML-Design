@@ -1,0 +1,3 @@
+speaker,path,word,session,rep,predicted,top_score,p_Hello,p_Windsor,p_Canada,p_Zebra,correct
+Abderrahmene,lab05_data/Abderrahmene/test/ID01_Abderrahmene_Naceri_Windsor_2.wav,Windsor,.,2,Canada,0.4420529041577115,0.0378723775652616,0.3147766342270705,0.4420529041577115,0.2052980840499563,False
+Abderrahmene,lab05_data/Abderrahmene/test/ID01_Abderrahmene_Naceri_Windsor_3.wav,Windsor,.,3,Canada,0.3645214045569466,0.0364638453831705,0.3600552595384093,0.3645214045569466,0.2389594905214735,False
