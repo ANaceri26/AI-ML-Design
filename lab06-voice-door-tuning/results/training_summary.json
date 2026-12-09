@@ -1,0 +1,33 @@
+{
+  "team": [
+    "Abderrahmene",
+    "Samuel",
+    "Aaron"
+  ],
+  "words": [
+    "Hello",
+    "Windsor",
+    "Canada",
+    "Zebra"
+  ],
+  "total_recordings": 1320,
+  "unique_audio": 977,
+  "task4": {
+    "N": 60,
+    "Accuracy": 0.48333333333333334,
+    "Macro precision": 0.4764309764309764,
+    "Macro recall": 0.48333333333333334,
+    "Macro F1": 0.45917785917785914,
+    "Kappa": 0.3111111111111111,
+    "Worst-word recall": 0.06666666666666667,
+    "train_test_exact_audio_overlap": 0
+  },
+  "door_model_has_holdout": false,
+  "train100_test_overlap": 20,
+  "versions": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "sklearn": "1.7.2"
+  },
+  "original_functions": "lab5_analysis.py preserved byte-for-byte from Lab05_Group27.zip"
+}

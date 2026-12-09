@@ -1,0 +1,31 @@
+member,setting,genuine,attempt,prompt,distance,n_segments,score,opened,decision_s,code
+Abderrahmene,A,0,1,"laugh, hum, whistle or play music",1 m,3,0.0,0,0.02294069999970816,S
+Abderrahmene,A,0,2,sentence with none of the four words,2 m,3,0.0,0,0.01055739999992511,S
+Abderrahmene,A,0,3,clap 1 to 4 times,0.3 m,4,0.0,0,0.010721399999965797,S
+Abderrahmene,A,0,4,type and click mouse,2 m,4,0.0,0,0.011488300000564777,S
+Abderrahmene,A,0,5,sentence with none of the four words,0.3 m,4,0.0,0,0.01142840000011347,S
+Abderrahmene,A,0,6,sentence with none of the four words,1 m,2,0.0010317196219292758,0,0.0066507999999885214,L
+Abderrahmene,A,0,7,knock on desk or door,2 m,2,0.007895929297999113,0,0.00748230000044714,L
+Abderrahmene,A,0,8,knock on desk or door,1 m,3,0.0,0,0.0074826000000030035,S
+Abderrahmene,A,0,9,clap 1 to 4 times,2 m,3,0.0,0,0.00917089999984455,S
+Abderrahmene,A,0,10,"play street, rain or crowd from phone",0.3 m,3,0.0,0,0.009128199999395292,S
+Abderrahmene,A,0,11,"cough, sneeze or clear throat",0.3 m,4,0.0,0,0.012452799999664421,S
+Abderrahmene,A,0,12,"cough, sneeze or clear throat",1 m,4,0.0,0,0.011114500000076077,S
+Abderrahmene,A,0,13,"cough, sneeze or clear throat",2 m,2,0.0074778188948638295,0,0.009411099999852013,L
+Abderrahmene,A,0,14,type and click mouse,2 m,6,0.0,0,0.015656500000659435,S
+Abderrahmene,A,0,15,type and click mouse,0.3 m,2,2.519445541247594e-06,0,0.0068126999995001825,L
+Abderrahmene,A,0,16,"laugh, hum, whistle or play music",2 m,5,0.0,0,0.013858199999958742,S
+Abderrahmene,A,0,17,type and click mouse,1 m,6,0.0,0,0.01755100000082166,S
+Abderrahmene,A,0,18,"play street, rain or crowd from phone",2 m,4,0.0,0,0.009162899999864749,S
+Abderrahmene,A,0,19,sentence with exactly one of the four words (never the full password),0.3 m,2,0.0007922313761377984,0,0.007357800000136194,L
+Abderrahmene,A,0,20,"cough, sneeze or clear throat",2 m,3,0.0,0,0.008318700000017998,S
+Abderrahmene,A,0,21,clap 1 to 4 times,2 m,4,0.0,0,0.011507500000334403,S
+Abderrahmene,A,0,22,sentence with none of the four words,1 m,3,0.0,0,0.010019199999987904,S
+Abderrahmene,A,0,23,room noise only,0.3 m,6,0.0,0,0.016375599999264523,S
+Abderrahmene,A,0,24,"laugh, hum, whistle or play music",1 m,3,0.0,0,0.010756200000287208,S
+Abderrahmene,A,0,25,knock on desk or door,2 m,4,0.0,0,0.011382700000467594,S
+Abderrahmene,A,0,26,"play street, rain or crowd from phone",1 m,4,0.0,0,0.012798100000509294,S
+Abderrahmene,A,0,27,type and click mouse,1 m,4,0.0,0,0.013302099999236816,S
+Abderrahmene,A,0,28,clap 1 to 4 times,1 m,4,0.0,0,0.012195199999951,S
+Abderrahmene,A,0,29,type and click mouse,0.3 m,4,0.0,0,0.012370500000542961,S
+Abderrahmene,A,0,30,"laugh, hum, whistle or play music",1 m,3,0.0,0,0.008266799999546492,S

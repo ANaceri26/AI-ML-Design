@@ -1,0 +1,76 @@
+ELEC 3000  |  GROUP 27  |  LAB 06
+Choosing the Operating Point of the CEI Voice Door
+
+START ON WINDOWS
+1. Right-click this project ZIP > Extract All. Open the extracted Group27_Lab06
+   folder. Put your large _class_data_flat.zip beside TRAIN_LAB06.cmd.
+2. Double-click TRAIN_LAB06.cmd. First run needs Python (64-bit 3.11 or 3.12
+   recommended), internet for packages and a few GB of free disk space.
+   It sets up Python dependencies, extracts the class WAVs, tests the model
+   with S52, S50 and S51 held out, then trains the final model on everyone.
+   Leave the window open. Look for 61 speakers and 20,834 files. The outputs
+   are class_model.joblib, Results/task1.json and Results/task1_matrix.csv.
+   If the data is already extracted, put its _class_data_flat folder here.
+   Delete class_features.npz before retraining if you replace the audio files
+   or change the feature extractor. Finish training before recording.
+
+BEFORE OFFICIAL TRIALS
+3. Open Forms/Group27_Lab06.pdf (the 11-page operating-point handout).
+   Page 1 contains proposed targets for your team to approve before testing.
+   Use the actual targets your team agreed on and get the GA's initials
+   before Task 3. Keep the signed page for your final handout.
+4. Double-click CHECK_DOOR.cmd. Use the original door GUI in practice mode
+   with the new class model. Each member tries the password once: Hello Canada.
+   Confirm this was the password used in Lab 05 before testing. If the GA
+   froze a different password in Lab 05, edit PASSWORD in config.py once
+   and use the same config on all laptops. Note each actual yes/no result
+   and any fix on page 4. Close the GUI to release the microphone.
+
+RECORD
+5. Open the appropriate PDF in Forms. Enter the microphone name and password.
+   A = Abderrahmene Naceri (S52); B = Samuel Mugisha (S50);
+   C = Aaron Mathew Mohan (S51). Double-click RECORD_TRIALS.cmd and select
+   your name. It runs 100 genuine attempts followed by 100 noise attempts.
+   Press Enter when prompted, then act within five seconds. Mark O/S/L on
+   the sheet immediately. Put noise responses in the row for the prompted
+   sound. Finish both tallies. Keep the CSVs and prompt-plan JSONs together.
+   Speak normally with about half a second between words at a fixed distance.
+   For noise follow the prompt and distance. Prepare short audio from the
+   CEI entrance on your phone for the playback prompts. Take a break halfway.
+   Keep the same settings, model, microphone and password throughout your
+   blocks. Keep failed decisions. Muted audio is retried automatically. For
+   an external interruption note it on the sheet. If a logged attempt needs
+   replacement, stop before the next attempt, back up the CSV, remove only
+   that last interrupted row, and restart to repeat its saved prompt.
+   Close and reopen RECORD_TRIALS.cmd to resume your own unfinished block.
+   Separate laptop? Copy the extracted project, trained class_model.joblib,
+   config.py and Results/task1.json to it. Each laptop can use its own mic.
+   Run one recorder per member; collect the six official trial CSVs and six
+   matching prompt-plan JSONs in one Results folder on the training laptop.
+
+FINISH AND PACKAGE
+6. Double-click ANALYZE_RESULTS.cmd once all six blocks are complete. Open
+   Results/team_metrics.csv, Results/noise_openings.csv and the Q5 graph.
+   Review every A/B/C setting against your agreed targets, prioritize the
+   primary requirement, then maximize recall. Ref. was not run. Type the
+   letter you choose when prompted; this writes frozen_setting.txt.
+   Your three handouts with measured tables and points are in Generated_forms.
+   This folder is regenerated on each analysis. Save edits in Finished_PDFs.
+7. Each member completes their own PDF: include signed page 1, the Task 1
+   interpretation, actual Task 2 outcome, requirement checks and choice,
+   individual Q1-Q10 and the evidence-based TRL. Keep each completed recording
+   sheet. Place the six final PDFs in Finished_PDFs using these exact names:
+     Abderrahmene_Lab06.pdf       Abderrahmene_recording_sheet.pdf
+     Samuel_Lab06.pdf             Samuel_recording_sheet.pdf
+     Aaron_Lab06.pdf              Aaron_recording_sheet.pdf
+8. Double-click MAKE_SUBMISSION.cmd to create Group27_Lab06_Submission.zip
+   from the six finished PDFs, measured results, code, class model and frozen
+   setting. Open your finished PDFs and check the answers and GA initials.
+   Keep the model and frozen setting for Lab 07. Follow your course dropbox's
+   specific instructions if it wants individual files instead of one ZIP.
+
+Q4: ANALYZE prints the absolute recall difference and twice the combined SE.
+Q7: noise_openings.csv lists only noise categories that actually opened the
+door. Q8 asks you to describe a controlled comparison. Q9 uses the selected
+member's 100 noise trials. If zero opened, 3/100 is the approximate upper
+95% bound; reaching 0.0002 with zero events would take about 15,000 attempts.
